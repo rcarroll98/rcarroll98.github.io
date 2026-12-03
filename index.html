@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Riley Carroll’s software projects, including Audiobook Studio and GPU Job Scheduler.">
+  <title>Riley Carroll — Software Projects</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="frame">
+    <a href="./" class="name">Riley Carroll</a>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="https://github.com/rcarroll98">GitHub</a></nav>
+  </header>
+  <main id="projects" class="frame">
+    <section class="intro" aria-labelledby="headline">
+      <h1 id="headline">Software that runs<br>on your hardware.</h1>
+      <p>Two projects that work together to turn documents into narrated audiobooks and distribute rendering across GPUs.</p>
+    </section>
+    <article class="project audiobook" id="audiobook-studio">
+      <div class="project-copy">
+        <h2>Audiobook Studio</h2>
+        <p>Turn an EPUB or PDF into chaptered audio with local Qwen narration. Give characters distinct voices, read along in the browser, or download a book to the Android companion.</p>
+        <ul><li>Local narration and cast presets</li><li>Chapter playback and timed highlighting</li><li>Android transfers through Tailcat</li></ul>
+        <div class="links"><a class="button" href="https://github.com/rcarroll98/audiobook-studio/releases/latest">Download Android app</a><a href="https://github.com/rcarroll98/audiobook-studio">View source</a></div>
+      </div>
+      <figure class="phone"><img src="assets/android-read-along.png" width="1080" height="2520" alt="Audiobook Studio on Android with a spoken passage highlighted in the sample story."><figcaption>Read-along on Android</figcaption></figure>
+    </article>
+    <article class="project scheduler" id="gpu-job-scheduler">
+      <div class="project-copy">
+        <h2>GPU Job Scheduler</h2>
+        <p>A private queue hands work to GPU workers as they become available. Workers claim jobs, report progress, and release unfinished work for retry if they go offline.</p>
+        <p>Audiobook Studio uses it to render chapters across an NVIDIA RTX 3060 and an AMD RX 9060 XT, then combines the clips into the final audiobook.</p>
+        <div class="links"><a href="https://github.com/rcarroll98/audiobook-studio/blob/main/overnight.py">View the audiobook integration</a></div>
+      </div>
+      <div class="pipeline" aria-label="Audiobook rendering workflow">
+        <p class="queue">Queued narration clips</p>
+        <div class="workers"><div><strong>NVIDIA</strong><span>RTX 3060</span></div><div><strong>AMD</strong><span>RX 9060 XT</span></div></div>
+        <p class="queue">Chapter audio and read-along export</p>
+      </div>
+    </article>
+  </main>
+  <footer class="frame"><span>Riley Carroll</span><a href="https://github.com/rcarroll98/rcarroll98.github.io/tree/master/docs/portfolio">Earlier portfolio</a></footer>
+</body>
+</html>
