@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Riley Carroll’s software projects, including Audiobook Studio and GPU Job Scheduler.">
+  <meta name="description" content="Riley Carroll’s software projects, including RetroHub, Audiobook Studio, and GPU Job Scheduler.">
   <title>Riley Carroll — Software Projects</title>
   <link rel="stylesheet" href="site.css">
 </head>
@@ -15,8 +15,21 @@
   <main id="projects" class="frame">
     <section class="intro" aria-labelledby="headline">
       <h1 id="headline">Software that runs<br>on your hardware.</h1>
-      <p>Two projects that work together to turn documents into narrated audiobooks and distribute rendering across GPUs.</p>
+      <p>Projects for cross-device gaming, local audiobook narration, and distributed GPU rendering.</p>
     </section>
+    <article class="project retrohub" id="retrohub">
+      <div class="project-copy">
+        <h2>RetroHub</h2>
+        <p>A controller-first game library for Windows, Android, Mac, and Steam Deck. Browse games in a 3D cover flow, play through native emulator integrations, and sync supported saves between paired devices.</p>
+        <ul><li>QR and camera-free device pairing</li><li>Game, artwork, metadata, and save transfers</li><li>Offline Wikipedia discovery with optional local AI collections</li></ul>
+        <p>Built with C#/.NET MAUI, C/C++, Go, SQLite, and Three.js. Emulator cores come from upstream projects; save-state compatibility depends on the game and core build.</p>
+        <div class="links"><a class="button" href="https://github.com/rcarroll98/retrohub">View source</a><a href="https://github.com/rcarroll98/retrohub/blob/main/docs/BUILDING.md">Build instructions</a></div>
+      </div>
+      <figure class="library-preview">
+        <a href="assets/retrohub-library.png" aria-label="Open the full RetroHub library screenshot"><img src="assets/retrohub-library.png" width="2346" height="1594" alt="RetroHub on Windows showing recent games in a reflective 3D cover flow" loading="lazy"></a>
+        <figcaption>RetroHub on Windows. Game artwork and console marks belong to their respective owners.</figcaption>
+      </figure>
+    </article>
     <article class="project audiobook" id="audiobook-studio">
       <div class="project-copy">
         <h2>Audiobook Studio</h2>

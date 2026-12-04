@@ -52,3 +52,7 @@ footer { color: var(--muted); border-top: 1px solid var(--line); margin-top: 3re
   header { gap: .5rem; }
   nav { gap: .7rem; }
 }
+
+.library-preview { margin: 0; min-width: 0; }
+.library-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .6rem; }
+.retrohub .links { margin-top: 1.5rem; }
