@@ -1,0 +1,90 @@
+{
+  "game": "Star Wars: The Force Unleashed",
+  "game_id": "ULUS10345",
+  "scene": "Kashyyyk bridge Wookiee fight",
+  "device": "Samsung Galaxy Z Flip8 (SM-F776U)",
+  "os": "Android 17",
+  "backend": "Vulkan",
+  "upstream_revision": "fc9ca4d1f78a5d60ae03f3311c6b8ab49273f6a8",
+  "embedded_core_sha256": "817e5cb5088b00163d726756140ddb661b6cede2b2550362e69aad2cd481067f",
+  "standalone_core_sha256": "4fea4628dfe1dff3aa0ccb7f466a81240588a3bd11e7bfed30f1acffd6b26266",
+  "fight_state_sha256": "943264842338258c0e3409bace6b341a369ed41cef14520a6d92d38a7e4129e7",
+  "input_sequence": "psp-combat-input.json",
+  "runs_per_condition": 1,
+  "duration_seconds": 15.75,
+  "measurement": "Distinct SurfaceFlinger actual presentation timestamps on the game SurfaceView",
+  "display_refresh_hz": {
+    "retrohub": 120,
+    "standalone": 60
+  },
+  "sample_start_seconds": 0.75,
+  "sample_end_seconds": 16.5,
+  "results": [
+    {
+      "app": "retrohub",
+      "scale": 1,
+      "width": 480,
+      "height": 272,
+      "presented_buffers": 822,
+      "average_fps": 52.19,
+      "median_ms": 16.66,
+      "p95_ms": 33.31,
+      "samples": "psp-combat-android-retrohub-1x.csv"
+    },
+    {
+      "app": "standalone",
+      "scale": 1,
+      "width": 480,
+      "height": 272,
+      "presented_buffers": 847,
+      "average_fps": 53.78,
+      "median_ms": 16.66,
+      "p95_ms": 33.31,
+      "samples": "psp-combat-android-standalone-1x.csv"
+    },
+    {
+      "app": "retrohub",
+      "scale": 2,
+      "width": 960,
+      "height": 544,
+      "presented_buffers": 859,
+      "average_fps": 54.54,
+      "median_ms": 16.66,
+      "p95_ms": 33.31,
+      "samples": "psp-combat-android-retrohub-2x.csv"
+    },
+    {
+      "app": "standalone",
+      "scale": 2,
+      "width": 960,
+      "height": 544,
+      "presented_buffers": 855,
+      "average_fps": 54.29,
+      "median_ms": 16.66,
+      "p95_ms": 33.32,
+      "samples": "psp-combat-android-standalone-2x.csv"
+    },
+    {
+      "app": "retrohub",
+      "scale": 3,
+      "width": 1440,
+      "height": 816,
+      "presented_buffers": 725,
+      "average_fps": 46.03,
+      "median_ms": 16.66,
+      "p95_ms": 33.31,
+      "samples": "psp-combat-android-retrohub-3x.csv"
+    },
+    {
+      "app": "standalone",
+      "scale": 3,
+      "width": 1440,
+      "height": 816,
+      "presented_buffers": 859,
+      "average_fps": 54.54,
+      "median_ms": 16.66,
+      "p95_ms": 33.31,
+      "samples": "psp-combat-android-standalone-3x.csv"
+    }
+  ]
+}

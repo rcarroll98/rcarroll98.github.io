@@ -39,6 +39,44 @@
 </details>
 <p>A virtual Xbox controller sent the recorded button and stick sequence to each Windows app. The save starts at the saber tutorial prompt. Sampling covers 0.75 through 16.50 seconds after the replay starts so the confirm press and tutorial dismissal are outside the measurement. Inputs were scheduled in wall time, so the exact game frame that received each press could vary. <a href="benchmarks/psp-combat.json">Fight run details and hashes</a> · <a href="benchmarks/psp-combat-input.json">Controller input sequence</a>.</p>
 <!-- end combat benchmark -->
+<!-- Android combat benchmark -->
+<h3 id="android-combat">Kashyyyk fight on Android</h3>
+<p>The Galaxy Z Flip8 ran both apps with Vulkan, the same PPSSPP source revision, the same fight save, and the same timed controller replay. The save starts at the saber tutorial. The 15.75-second samples begin after the prompt closes and cover movement, lightsaber strikes, and Force attacks.</p>
+<figure class="chart" id="android-combat-chart">
+  <h3>Average presented FPS during the fight</h3>
+  <p class="small">Samsung Galaxy Z Flip8 · Android 17 · Vulkan · internal PSP resolution · 0–65 FPS scale</p>
+  <div class="legend"><span><i class="dot"></i>RetroHub</span><span><i class="dot alt"></i>Standalone PPSSPP</span></div>
+  <div class="bar-group"><p class="bar-label">1× · 480 × 272</p>
+<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:80.293%"></div></div><span>52.19 FPS</span></div>
+<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:82.735%"></div></div><span>53.78 FPS</span></div>
+</div>
+<div class="bar-group"><p class="bar-label">2× · 960 × 544</p>
+<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:83.907%"></div></div><span>54.54 FPS</span></div>
+<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:83.516%"></div></div><span>54.29 FPS</span></div>
+</div>
+<div class="bar-group"><p class="bar-label">3× · 1440 × 816</p>
+<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:70.818%"></div></div><span>46.03 FPS</span></div>
+<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:83.907%"></div></div><span>54.54 FPS</span></div>
+</div>
+  <figcaption>One capture per condition. SurfaceFlinger measured when each app's game surface presented a buffer. Android selected 120 Hz for RetroHub and 60 Hz for PPSSPP. The Windows charts use PPSSPP's framebuffer flip counter.</figcaption>
+</figure>
+<details>
+  <summary>Android frame times and sample downloads</summary>
+  <div class="table-scroll">
+    <table>
+      <caption>Presented FPS and intervals between game surface presentations</caption>
+      <thead><tr><th scope="col">Run</th><th scope="col">FPS</th><th scope="col">Median (ms)</th><th scope="col">95th percentile (ms)</th><th scope="col">Samples</th></tr></thead>
+      <tbody><tr><th scope="row">1× · RetroHub</th><td>52.19</td><td>16.66</td><td>33.31</td><td><a href="benchmarks/psp-combat-android-retrohub-1x.csv" aria-label="RetroHub 1× Android fight presentation samples">CSV</a></td></tr>
+<tr><th scope="row">1× · PPSSPP</th><td>53.78</td><td>16.66</td><td>33.31</td><td><a href="benchmarks/psp-combat-android-standalone-1x.csv" aria-label="PPSSPP 1× Android fight presentation samples">CSV</a></td></tr>
+<tr><th scope="row">2× · RetroHub</th><td>54.54</td><td>16.66</td><td>33.31</td><td><a href="benchmarks/psp-combat-android-retrohub-2x.csv" aria-label="RetroHub 2× Android fight presentation samples">CSV</a></td></tr>
+<tr><th scope="row">2× · PPSSPP</th><td>54.29</td><td>16.66</td><td>33.32</td><td><a href="benchmarks/psp-combat-android-standalone-2x.csv" aria-label="PPSSPP 2× Android fight presentation samples">CSV</a></td></tr>
+<tr><th scope="row">3× · RetroHub</th><td>46.03</td><td>16.66</td><td>33.31</td><td><a href="benchmarks/psp-combat-android-retrohub-3x.csv" aria-label="RetroHub 3× Android fight presentation samples">CSV</a></td></tr>
+<tr><th scope="row">3× · PPSSPP</th><td>54.54</td><td>16.66</td><td>33.31</td><td><a href="benchmarks/psp-combat-android-standalone-3x.csv" aria-label="PPSSPP 3× Android fight presentation samples">CSV</a></td></tr></tbody>
+    </table>
+  </div>
+</details>
+<p>Android launched both apps in isolated test packages. The standalone package uses the official development APK's unchanged Java and native code. The virtual USB gamepad sent the same button and analog sequence to each build. Inputs were scheduled in wall time, so the exact game frame that received each press could vary. Surface presentation can include repeated game images. <a href="benchmarks/psp-combat-android.json">Android run details and hashes</a> · <a href="benchmarks/psp-combat-input.json">Controller input sequence</a> · <a href="https://www.ppsspp.org/devbuilds/">PPSSPP development builds</a>.</p>
+<!-- end Android combat benchmark -->
 <h3 id="checkpoint">Stationary checkpoint</h3>
 <p>Both builds stayed near 60 rendered FPS at all three resolutions in this scene. The test ran <em>Star Wars: The Force Unleashed</em> on Windows from a shared save state in the first playable area on Kashyyyk. Vader stood at the checkpoint while the level simulation and character animation ran. Each result covers one 20-second sample.</p>
 <figure class="chart" id="gameplay-chart">
@@ -87,5 +125,5 @@
 <h2 id="media">Measured: the cost of showing the work on this site.</h2><p>The same two trimmed clips are available as silent MP4 and GIF. The MP4 encodes use 960-pixel width at 24 fps; GIFs use 640-pixel width at 12 fps and a 96-color palette. The size comparison reflects different web-delivery tradeoffs, not equal visual quality or the app’s original video size.</p>
 <div class="table-scroll"><table><thead><tr><th>Clip</th><th>MP4 bytes</th><th>GIF bytes</th></tr></thead><tbody><tr><td>Intro</td><td>1,670,236 B</td><td>2,054,785 B</td></tr><tr><td>Reveal</td><td>49,128 B</td><td>209,587 B</td></tr></tbody></table></div><p>The intro clip is 5 seconds and the library-reveal clip is 2.5 seconds. These are generated-file sizes. Web media uses poster frames and explicit playback controls, so reading the article does not automatically download and animate every GIF.</p>
 <h2 id="protocol">Extending the benchmark</h2><ol><li>Use the same machine and native core revision. Record build flags and exact binaries. A newer official release is a version comparison, not an isolated frontend-overhead test.</li><li>Match the game hash, renderer, internal resolution, graphics settings, audio and speed limit. Work in separate test save folders.</li><li>Choose a repeatable scene or deterministic replay, warm shader caches, and record cold launches separately from warm runs.</li><li>Alternate standalone and RetroHub runs, with at least five repetitions per condition. Fix power policy and document background tasks.</li><li>Record median and tail frame times, slow frames, CPU time, process-tree private memory and startup milestones. A capped 30/60 FPS average can hide reduced headroom.</li><li>Test with sync idle, then during a transfer as a separate condition. Publish raw captures, exclusions and variation before calculating a difference.</li></ol>
-<p>The samples above cover two scenes from one PSP game on one Windows PC at normal speed. Additional fights, repeated runs, and uncapped measurements would give a wider view of performance headroom.</p>
+<p>The Windows samples cover two scenes from one PSP game on one PC at normal speed. The Android samples cover the fight on one phone. Additional fights, repeated runs, and uncapped measurements would give a wider view of performance headroom.</p>
 <div class="sources"><h3>Provenance</h3><ul><li><a href="https://github.com/rcarroll98/retrohub/blob/d08c52dd7081a1c72df515c4eb43daa33a2a6ce1/dotnet/RetroHub.Sync/CoverFlowWindow.cs">Production window helper at d08c52d</a></li><li><a href="https://github.com/rcarroll98/retrohub/blob/d08c52dd7081a1c72df515c4eb43daa33a2a6ce1/dotnet/RetroHub.App/Resources/Raw/recent-media/scene.js">Renderer scheduling and pixel-ratio cap</a></li><li><a href="media/sizes.json">Exact media file sizes</a> · <a href="media/provenance.json">Media source and processing notes</a></li></ul></div><nav class="next" aria-label="Next article"><p class="eyebrow">Keep reading</p><a href="design.html">A library you can navigate by feel. →</a></nav></article></div></main><footer class="frame"><span>RetroHub · Engineering journal · December 2026</span><a href="media/provenance.json">Capture provenance</a><a href="../#retrohub">Back to portfolio</a></footer><dialog aria-label="Screenshot viewer"><button type="button" autofocus>Close ×</button><img alt=""><p></p></dialog></body></html>
