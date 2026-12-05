@@ -1,10 +1,10 @@
 {
   "prepared_date": "2026-12-05",
-  "standalone": "PPSSPP 1.20.4 Windows x64",
-  "source": "https://github.com/hrydgard/ppsspp/releases/tag/v1.20.4",
-  "archive": "PPSSPP-v1.20.4-Windows-x64.zip",
-  "sha256": "fbc9cd2f5131b159a92424e5c458c35ce43ba603cdded64dfc98e4bd4f17ff93",
-  "retrohub_local_psp_source_revision": "fc9ca4d1f78a5d60ae03f3311c6b8ab49273f6a8",
-  "status": "Downloaded, extracted and launched; process reported responding. No game performance capture made.",
-  "comparison_status": "No matched gameplay baseline. Do not infer frontend overhead from these different builds."
+  "standalone": "PPSSPP v1.20.4-4322-gfc9ca4d1f7, Windows x64",
+  "source": "https://github.com/hrydgard/ppsspp/actions/runs/41355333377",
+  "artifact": "Windows x64 build",
+  "artifact_id": 13103417310,
+  "executable_sha256": "ff12b3fe128ebba6dad88476654514e0f95662c0d6d1717d01d1d9f462c5caec",
+  "retrohub_psp_source_revision": "fc9ca4d1f78a5d60ae03f3311c6b8ab49273f6a8",
+  "results": "psp-gameplay.json"
 }
