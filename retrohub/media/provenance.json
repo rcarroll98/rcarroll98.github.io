@@ -1,0 +1,72 @@
+[
+  {
+    "file": "library.webp",
+    "source": "native/build/blog-raw/library-windows.png",
+    "caption": "Windows library, captured December 5, 2026.",
+    "processing": "Resized and WebP encoded."
+  },
+  {
+    "file": "details.webp",
+    "source": "native/build/blog-raw/game-details.png",
+    "caption": "Windows game details, December 5, 2026. Cropped above device names.",
+    "processing": "Resized and WebP encoded. Cropped."
+  },
+  {
+    "file": "states.webp",
+    "source": "native/build/blog-raw/save-history.png",
+    "caption": "Windows description and save history, December 5, 2026.",
+    "processing": "Resized and WebP encoded."
+  },
+  {
+    "file": "android.webp",
+    "source": "native/build/android-recent-wrap.png",
+    "caption": "Android Recent cover flow, development capture.",
+    "processing": "Resized and WebP encoded."
+  },
+  {
+    "file": "downloads.webp",
+    "source": "native/build/cf-cyan-progress.png",
+    "caption": "Earlier Android shelf layout with download progress and availability icons.",
+    "processing": "Resized and WebP encoded."
+  },
+  {
+    "file": "gamecube.webp",
+    "source": "native/build/luigi-clean-progress.png",
+    "caption": "Earlier Android GameCube integration test, opening scene.",
+    "processing": "Resized and WebP encoded."
+  },
+  {
+    "file": "pause.webp",
+    "source": "native/build/android-controller-pause.png",
+    "caption": "Earlier Android PSP session controls and resumed-state feedback.",
+    "processing": "Resized and WebP encoded."
+  },
+  {
+    "file": "shelves.webp",
+    "source": "native/build/rg-wordmark-ps2.png",
+    "caption": "Earlier Android shelf layout and console wordmarks.",
+    "processing": "Resized and WebP encoded."
+  },
+  {
+    "file": "desktop.webp",
+    "source": "native/build/shared-backdrop-screen.png",
+    "caption": "Windows cover flow, development capture.",
+    "processing": "Resized and WebP encoded."
+  },
+  {
+    "file": "intro.mp4",
+    "source": "dotnet/RetroHub.App/Resources/Raw/recent-media/boot-particles.mp4",
+    "start_seconds": 0,
+    "duration_seconds": 5,
+    "caption": "Shipped pre-rendered intro asset; not a live physics simulation.",
+    "processing": "Silent 24 fps web encode; 12 fps GIF alternative. Capture rate does not measure app FPS."
+  },
+  {
+    "file": "reveal.mp4",
+    "source": "native/build/library-live-ready.mp4",
+    "start_seconds": 7,
+    "duration_seconds": 2.5,
+    "caption": "Recorded Android library-loading transition; development build.",
+    "processing": "Silent 24 fps web encode; 12 fps GIF alternative. Capture rate does not measure app FPS."
+  }
+]

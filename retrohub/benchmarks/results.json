@@ -1,0 +1,137 @@
+{
+  "measured_utc": "2026-12-05T14:44:35.8250703+00:00",
+  "framework": ".NET 10.0.14",
+  "architecture": "X64",
+  "os": "Windows",
+  "cpu": "AMD Ryzen 5 3600 6-Core",
+  "source_sha256": "c029f624a4c14c381cafe1f5bc27fa64f667d675b832a19ca5c1b62fe5ceccf2",
+  "scope": "Index-array construction only. No rendering, game, emulator FPS, startup, or input-latency measurement.",
+  "results": [
+    {
+      "catalog": 100,
+      "method": "bounded",
+      "iterations": 100000,
+      "trials": 9,
+      "median_ns": 393.897,
+      "min_ns": 128.9,
+      "max_ns": 453.368,
+      "allocated_bytes_per_operation": 256.0004,
+      "samples_ns": [
+        438.684,
+        452.352,
+        453.368,
+        393.897,
+        442.2,
+        281.242,
+        131.239,
+        128.9,
+        130.569
+      ]
+    },
+    {
+      "catalog": 100,
+      "method": "all-indices",
+      "iterations": 20000,
+      "trials": 9,
+      "median_ns": 206.83,
+      "min_ns": 151.34,
+      "max_ns": 247.96,
+      "allocated_bytes_per_operation": 464.002,
+      "samples_ns": [
+        231.665,
+        156.405,
+        151.34,
+        247.96,
+        212.865,
+        199.9,
+        186.645,
+        206.83,
+        208.315
+      ]
+    },
+    {
+      "catalog": 1000,
+      "method": "bounded",
+      "iterations": 100000,
+      "trials": 9,
+      "median_ns": 147.176,
+      "min_ns": 133.881,
+      "max_ns": 163.769,
+      "allocated_bytes_per_operation": 256.0004,
+      "samples_ns": [
+        145.082,
+        155.297,
+        154.005,
+        147.176,
+        163.769,
+        159.283,
+        139.487,
+        133.881,
+        138.952
+      ]
+    },
+    {
+      "catalog": 1000,
+      "method": "all-indices",
+      "iterations": 2000,
+      "trials": 9,
+      "median_ns": 865.6,
+      "min_ns": 366.5,
+      "max_ns": 1124.1,
+      "allocated_bytes_per_operation": 4064.02,
+      "samples_ns": [
+        977.9,
+        837,
+        828.75,
+        889.9,
+        865.6,
+        944.2,
+        1124.1,
+        396.15,
+        366.5
+      ]
+    },
+    {
+      "catalog": 10000,
+      "method": "bounded",
+      "iterations": 100000,
+      "trials": 9,
+      "median_ns": 151.36,
+      "min_ns": 135.443,
+      "max_ns": 178.143,
+      "allocated_bytes_per_operation": 256.0004,
+      "samples_ns": [
+        147.537,
+        135.443,
+        145.753,
+        152.329,
+        178.143,
+        160.625,
+        138.503,
+        151.36,
+        160.784
+      ]
+    },
+    {
+      "catalog": 10000,
+      "method": "all-indices",
+      "iterations": 200,
+      "trials": 9,
+      "median_ns": 2837.5,
+      "min_ns": 2475,
+      "max_ns": 3295.5,
+      "allocated_bytes_per_operation": 40064.2,
+      "samples_ns": [
+        3080.5,
+        3295.5,
+        2837.5,
+        2789,
+        2658,
+        3127,
+        3059,
+        2827,
+        2475
+      ]
+    }
+  ]
+}
