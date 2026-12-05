@@ -1,22 +1,61 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Measured frontend work, a native-emulator comparison, and the limits of the evidence."><meta name="color-scheme" content="dark"><meta property="og:title" content="What does the frontend actually cost? — RetroHub"><meta property="og:image" content="https://rcarroll98.github.io/retrohub/media/android.webp"><link rel="canonical" href="https://rcarroll98.github.io/retrohub/performance.html"><title>What does the frontend actually cost? — RetroHub / Riley Carroll</title><link rel="stylesheet" href="blog.css"><script src="blog.js" defer></script></head><body><a class="skip" href="#content">Skip to content</a><header class="frame"><a class="name" href="../">Riley Carroll <span>/ RetroHub</span></a><nav aria-label="Main"><a href="index.html">Journal</a><a href="index.html#gallery">Screens</a><a href="performance.html">Performance</a><a href="https://github.com/rcarroll98/retrohub">Source ↗</a></nav></header><main id="content" class="frame"><div class="article-head"><p class="eyebrow">Measurements / 06</p><h1>What does the frontend actually cost?</h1><p class="lede">Measured frontend work, a native-emulator comparison, and the limits of the evidence.</p><p class="meta">Riley Carroll · December 5, 2026 · Implementation notes at <a href="https://github.com/rcarroll98/retrohub/tree/d08c52dd7081a1c72df515c4eb43daa33a2a6ce1">d08c52d</a></p></div><div class="reading-layout"><aside class="toc"><strong>In this article</strong><a href="#native">Versus a native emulator</a><a href="#window">Measured: visible-window helper</a><a href="#motion">Animation work</a><a href="#media">Measured: web media sizes</a><a href="#protocol">Extending the benchmark</a></aside><article class="prose">
 <p>RetroHub uses native emulator cores, but that does not make the application free of overhead. Library presentation, image decoding, managed runtime work, transfers and the native host can all consume resources. The important distinction is between measuring those costs and measuring actual game speed.</p>
 <h2 id="native">RetroHub versus standalone PPSSPP</h2>
-<p>Both builds stayed near 60 rendered FPS at all three resolutions in this scene. The test ran <em>Star Wars: The Force Unleashed</em> on Windows from a shared save state in the first playable area on Kashyyyk. Vader stood at the checkpoint while the level simulation and character animation ran. Each result covers one 20-second sample.</p>
-<figure class="chart" id="gameplay-chart">
-  <h3>The Force Unleashed on Windows</h3>
-  <p class="small">Average rendered frames per second · Direct3D 11 · internal PSP resolution</p>
+<!-- combat benchmark -->
+<h3 id="combat">Kashyyyk fight</h3>
+<p>RetroHub averaged 52.07–55.24 FPS and standalone PPSSPP averaged 51.18–54.54 FPS across the three resolutions in the Wookiee encounter just past the bridge. The replay moved Vader through the encounter and used lightsaber strikes, Force powers, and jumps.</p>
+<figure class="chart" id="combat-chart">
+  <h3>Average rendered FPS during the fight</h3>
+  <p class="small">Direct3D 11 · internal PSP resolution · shared 0–65 FPS scale</p>
   <div class="legend"><span><i class="dot"></i>RetroHub</span><span><i class="dot alt"></i>Standalone PPSSPP</span></div>
   <div class="bar-group"><p class="bar-label">1× · 480 × 272</p>
-<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:99.519%"></div></div><span>59.96 FPS</span></div>
-<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:99.502%"></div></div><span>59.95 FPS</span></div>
+<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:81.277%"></div></div><span>52.83 FPS</span></div>
+<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:83.138%"></div></div><span>54.04 FPS</span></div>
 </div>
 <div class="bar-group"><p class="bar-label">2× · 960 × 544</p>
-<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:100.000%"></div></div><span>60.25 FPS</span></div>
-<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:99.502%"></div></div><span>59.95 FPS</span></div>
+<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:84.985%"></div></div><span>55.24 FPS</span></div>
+<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:78.738%"></div></div><span>51.18 FPS</span></div>
 </div>
 <div class="bar-group"><p class="bar-label">3× · 1440 × 816</p>
-<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:99.419%"></div></div><span>59.90 FPS</span></div>
-<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:99.502%"></div></div><span>59.95 FPS</span></div>
+<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:80.108%"></div></div><span>52.07 FPS</span></div>
+<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:83.908%"></div></div><span>54.54 FPS</span></div>
+</div>
+  <figcaption>One 15.75-second capture per condition. Both builds loaded the same fight save and received the same timed controller inputs.</figcaption>
+</figure>
+<details>
+  <summary>Fight frame times, checkpoint comparison, and downloads</summary>
+  <div class="table-scroll">
+    <table>
+      <caption>FPS and approximate intervals between render-counter changes</caption>
+      <thead><tr><th scope="col">Run</th><th scope="col">Fight FPS</th><th scope="col">Checkpoint FPS</th><th scope="col">Median (ms)</th><th scope="col">95th percentile (ms)</th><th scope="col">Samples</th></tr></thead>
+      <tbody><tr><th scope="row">1× · RetroHub</th><td>52.83</td><td>59.96</td><td>17.03</td><td>33.59</td><td><a href="benchmarks/psp-combat-retrohub-1x.csv" aria-label="RetroHub 1× fight samples">CSV</a></td></tr>
+<tr><th scope="row">1× · PPSSPP</th><td>54.04</td><td>59.95</td><td>16.99</td><td>33.18</td><td><a href="benchmarks/psp-combat-standalone-1x.csv" aria-label="PPSSPP 1× fight samples">CSV</a></td></tr>
+<tr><th scope="row">2× · RetroHub</th><td>55.24</td><td>60.25</td><td>16.68</td><td>32.76</td><td><a href="benchmarks/psp-combat-retrohub-2x.csv" aria-label="RetroHub 2× fight samples">CSV</a></td></tr>
+<tr><th scope="row">2× · PPSSPP</th><td>51.18</td><td>59.95</td><td>17.14</td><td>34.07</td><td><a href="benchmarks/psp-combat-standalone-2x.csv" aria-label="PPSSPP 2× fight samples">CSV</a></td></tr>
+<tr><th scope="row">3× · RetroHub</th><td>52.07</td><td>59.90</td><td>17.15</td><td>33.56</td><td><a href="benchmarks/psp-combat-retrohub-3x.csv" aria-label="RetroHub 3× fight samples">CSV</a></td></tr>
+<tr><th scope="row">3× · PPSSPP</th><td>54.54</td><td>59.95</td><td>16.90</td><td>33.09</td><td><a href="benchmarks/psp-combat-standalone-3x.csv" aria-label="PPSSPP 3× fight samples">CSV</a></td></tr></tbody>
+    </table>
+  </div>
+</details>
+<p>A virtual Xbox controller sent the recorded button and stick sequence to each Windows app. The save starts at the saber tutorial prompt. Sampling covers 0.75 through 16.50 seconds after the replay starts so the confirm press and tutorial dismissal are outside the measurement. Inputs were scheduled in wall time, so the exact game frame that received each press could vary. <a href="benchmarks/psp-combat.json">Fight run details and hashes</a> · <a href="benchmarks/psp-combat-input.json">Controller input sequence</a>.</p>
+<!-- end combat benchmark -->
+<h3 id="checkpoint">Stationary checkpoint</h3>
+<p>Both builds stayed near 60 rendered FPS at all three resolutions in this scene. The test ran <em>Star Wars: The Force Unleashed</em> on Windows from a shared save state in the first playable area on Kashyyyk. Vader stood at the checkpoint while the level simulation and character animation ran. Each result covers one 20-second sample.</p>
+<figure class="chart" id="gameplay-chart">
+  <h3>Average rendered FPS at the checkpoint</h3>
+  <p class="small">Average rendered frames per second · Direct3D 11 · internal PSP resolution · shared 0–65 FPS scale</p>
+  <div class="legend"><span><i class="dot"></i>RetroHub</span><span><i class="dot alt"></i>Standalone PPSSPP</span></div>
+  <div class="bar-group"><p class="bar-label">1× · 480 × 272</p>
+<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:92.246%"></div></div><span>59.96 FPS</span></div>
+<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:92.231%"></div></div><span>59.95 FPS</span></div>
+</div>
+<div class="bar-group"><p class="bar-label">2× · 960 × 544</p>
+<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:92.692%"></div></div><span>60.25 FPS</span></div>
+<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:92.231%"></div></div><span>59.95 FPS</span></div>
+</div>
+<div class="bar-group"><p class="bar-label">3× · 1440 × 816</p>
+<div class="bar-row"><span>RetroHub</span><div class="track" aria-hidden="true"><div class="fill" style="width:92.154%"></div></div><span>59.90 FPS</span></div>
+<div class="bar-row"><span>PPSSPP</span><div class="track" aria-hidden="true"><div class="fill alt" style="width:92.231%"></div></div><span>59.95 FPS</span></div>
 </div>
   <figcaption>Windows 11 · Ryzen 5 3600 · Radeon RX 9060 XT · upstream PPSSPP revision <code>fc9ca4d</code> in both builds.</figcaption>
 </figure>
@@ -35,7 +74,7 @@
   </div>
 </details>
 <p>Both builds used Direct3D 11, normal speed, enabled audio, disabled frame skipping and disabled VSync. The standalone executable came from the upstream <a href="https://github.com/hrydgard/ppsspp/actions/runs/41355333377">Windows x64 build for <code>fc9ca4d</code></a>. The RetroHub test copy used the shipping runtime and a separate app data identity for its test save. The binaries use different Windows hosts and compiler builds.</p>
-<p>The sampler reads PPSSPP’s <code>gpuStats.totals.numFlips</code> counter in each process. The counter advances when the game supplies a dirty framebuffer. FPS is the change in the counter divided by wall time. Frame intervals are approximate because the sampler polls every few milliseconds. These measurements cover rendering inside PPSSPP. Monitor presentation, input latency and performance in combat-heavy scenes need separate captures. <a href="benchmarks/psp-gameplay.json">Run details and hashes</a>.</p>
+<p>The sampler reads PPSSPP’s <code>gpuStats.totals.numFlips</code> counter in each process. The counter advances when the game supplies a dirty framebuffer. FPS is the change in the counter divided by wall time. Frame intervals are approximate because the sampler polls every few milliseconds. These measurements cover rendering inside PPSSPP. Monitor presentation and input latency need separate captures. <a href="benchmarks/psp-gameplay.json">Run details and hashes</a>.</p>
 <h2 id="window">Measured: keep the active window bounded.</h2><p>The production helper returns nearby indices for the cover scene. With radius 6 it returns at most 13 indices, even when the catalog contains 10,000 entries. The comparison constructs every catalog index with <code>Enumerable.Range(...).ToArray()</code>. That baseline is illustrative; it is not a benchmark of a previous RetroHub renderer.</p>
 <figure class="chart" id="window-chart"><h3>Index-window work as the catalog grows</h3><p class="small" data-units>Managed bytes allocated per operation · lower is better</p><div class="chart-controls" aria-label="Chart metric"><button data-metric="allocated_bytes_per_operation" aria-pressed="true">Allocation</button><button data-metric="median_ns" aria-pressed="false">Median time</button></div><div class="legend"><span><i class="dot"></i>Production window helper</span><span><i class="dot alt"></i>Illustrative all-indices baseline</span></div><div class="chart-bars" aria-live="polite"><p>Window: about 256 B at all three catalog sizes. All indices: 464 B, 4,064 B and 40,064 B.</p></div><figcaption>Release-mode .NET 10.0.14 · Windows x64 · Ryzen 5 3600 · December 5, 2026. Raw trial data and code are linked below.</figcaption></figure>
 <details><summary>All measurements, including trial ranges</summary><div class="table-scroll"><table><thead><tr><th>Catalog</th><th>Method</th><th>Median ns/op</th><th>Min–max ns/op</th><th>Bytes/op</th></tr></thead><tbody><tr><td>100</td><td>Window (≤13)</td><td>393.9</td><td>128.9–453.4</td><td>256</td></tr><tr><td>100</td><td>All indices</td><td>206.8</td><td>151.3–248.0</td><td>464</td></tr><tr><td>1,000</td><td>Window (≤13)</td><td>147.2</td><td>133.9–163.8</td><td>256</td></tr><tr><td>1,000</td><td>All indices</td><td>865.6</td><td>366.5–1124.1</td><td>4064</td></tr><tr><td>10,000</td><td>Window (≤13)</td><td>151.4</td><td>135.4–178.1</td><td>256</td></tr><tr><td>10,000</td><td>All indices</td><td>2837.5</td><td>2475.0–3295.5</td><td>40064</td></tr></tbody></table></div></details>
@@ -48,5 +87,5 @@
 <h2 id="media">Measured: the cost of showing the work on this site.</h2><p>The same two trimmed clips are available as silent MP4 and GIF. The MP4 encodes use 960-pixel width at 24 fps; GIFs use 640-pixel width at 12 fps and a 96-color palette. The size comparison reflects different web-delivery tradeoffs, not equal visual quality or the app’s original video size.</p>
 <div class="table-scroll"><table><thead><tr><th>Clip</th><th>MP4 bytes</th><th>GIF bytes</th></tr></thead><tbody><tr><td>Intro</td><td>1,670,236 B</td><td>2,054,785 B</td></tr><tr><td>Reveal</td><td>49,128 B</td><td>209,587 B</td></tr></tbody></table></div><p>The intro clip is 5 seconds and the library-reveal clip is 2.5 seconds. These are generated-file sizes. Web media uses poster frames and explicit playback controls, so reading the article does not automatically download and animate every GIF.</p>
 <h2 id="protocol">Extending the benchmark</h2><ol><li>Use the same machine and native core revision. Record build flags and exact binaries. A newer official release is a version comparison, not an isolated frontend-overhead test.</li><li>Match the game hash, renderer, internal resolution, graphics settings, audio and speed limit. Work in separate test save folders.</li><li>Choose a repeatable scene or deterministic replay, warm shader caches, and record cold launches separately from warm runs.</li><li>Alternate standalone and RetroHub runs, with at least five repetitions per condition. Fix power policy and document background tasks.</li><li>Record median and tail frame times, slow frames, CPU time, process-tree private memory and startup milestones. A capped 30/60 FPS average can hide reduced headroom.</li><li>Test with sync idle, then during a transfer as a separate condition. Publish raw captures, exclusions and variation before calculating a difference.</li></ol>
-<p>The samples above describe one PSP checkpoint at normal speed. Repeated runs in more demanding scenes, uncapped measurements, and additional hardware would show how much performance headroom each build has.</p>
+<p>The samples above cover two scenes from one PSP game on one Windows PC at normal speed. Additional fights, repeated runs, and uncapped measurements would give a wider view of performance headroom.</p>
 <div class="sources"><h3>Provenance</h3><ul><li><a href="https://github.com/rcarroll98/retrohub/blob/d08c52dd7081a1c72df515c4eb43daa33a2a6ce1/dotnet/RetroHub.Sync/CoverFlowWindow.cs">Production window helper at d08c52d</a></li><li><a href="https://github.com/rcarroll98/retrohub/blob/d08c52dd7081a1c72df515c4eb43daa33a2a6ce1/dotnet/RetroHub.App/Resources/Raw/recent-media/scene.js">Renderer scheduling and pixel-ratio cap</a></li><li><a href="media/sizes.json">Exact media file sizes</a> · <a href="media/provenance.json">Media source and processing notes</a></li></ul></div><nav class="next" aria-label="Next article"><p class="eyebrow">Keep reading</p><a href="design.html">A library you can navigate by feel. →</a></nav></article></div></main><footer class="frame"><span>RetroHub · Engineering journal · December 2026</span><a href="media/provenance.json">Capture provenance</a><a href="../#retrohub">Back to portfolio</a></footer><dialog aria-label="Screenshot viewer"><button type="button" autofocus>Close ×</button><img alt=""><p></p></dialog></body></html>
