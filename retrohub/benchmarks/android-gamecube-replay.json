@@ -1,0 +1,351 @@
+[
+  {
+    "id": 1,
+    "command": "register",
+    "name": "RetroHub Console Replay",
+    "vid": 1118,
+    "pid": 654,
+    "bus": "usb",
+    "configuration": [
+      {
+        "type": "UI_SET_EVBIT",
+        "data": [
+          "EV_KEY",
+          "EV_ABS"
+        ]
+      },
+      {
+        "type": "UI_SET_KEYBIT",
+        "data": [
+          304,
+          305,
+          307,
+          308,
+          310,
+          311,
+          314,
+          315,
+          316,
+          317,
+          318
+        ]
+      },
+      {
+        "type": "UI_SET_ABSBIT",
+        "data": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "abs_info": [
+      {
+        "code": 0,
+        "info": {
+          "value": 0,
+          "minimum": -32767,
+          "maximum": 32767,
+          "fuzz": 0,
+          "flat": 0,
+          "resolution": 1
+        }
+      },
+      {
+        "code": 1,
+        "info": {
+          "value": 0,
+          "minimum": -32767,
+          "maximum": 32767,
+          "fuzz": 0,
+          "flat": 0,
+          "resolution": 1
+        }
+      },
+      {
+        "code": 2,
+        "info": {
+          "value": 0,
+          "minimum": -32767,
+          "maximum": 32767,
+          "fuzz": 0,
+          "flat": 0,
+          "resolution": 1
+        }
+      },
+      {
+        "code": 3,
+        "info": {
+          "value": 0,
+          "minimum": -32767,
+          "maximum": 32767,
+          "fuzz": 0,
+          "flat": 0,
+          "resolution": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 2000
+  },
+  {
+    "id": 1,
+    "command": "sync",
+    "syncToken": "controller-ready"
+  },
+  {
+    "id": 1,
+    "command": "updateTimeBase"
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      1,
+      304,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 160
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      1,
+      304,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 1640
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      3,
+      1,
+      -21500,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 1900
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      3,
+      1,
+      0,
+      3,
+      0,
+      21800,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 1500
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      3,
+      0,
+      0,
+      3,
+      1,
+      -18500,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 1000
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      3,
+      1,
+      0,
+      1,
+      304,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 170
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      1,
+      304,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 1330
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      3,
+      0,
+      -22000,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 1350
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      3,
+      0,
+      0,
+      3,
+      1,
+      24000,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 1400
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      3,
+      1,
+      0,
+      1,
+      311,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 2350
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      1,
+      311,
+      0,
+      3,
+      0,
+      17500,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 1350
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      3,
+      0,
+      0,
+      3,
+      1,
+      -16000,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 1450
+  },
+  {
+    "id": 1,
+    "command": "inject",
+    "events": [
+      3,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "command": "delay",
+    "duration": 2000
+  },
+  {
+    "id": 1,
+    "command": "sync",
+    "syncToken": "combat-complete"
+  }
+]

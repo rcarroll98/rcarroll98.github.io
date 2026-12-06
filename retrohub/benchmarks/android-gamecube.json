@@ -1,0 +1,68 @@
+{
+  "console": "GameCube",
+  "game": "Luigi\u2019s Mansion (USA)",
+  "scene": "movement in the mansion foyer",
+  "device": "Samsung Galaxy Z Flip8",
+  "operatingSystem": "Android 17",
+  "displayHz": 120,
+  "backend": "OpenGL ES",
+  "dualCore": false,
+  "skipDuplicateXFBs": true,
+  "standaloneVersion": "2609-162",
+  "sharedDolphinSourceRevision": "833d8c05965ac1e2242799d3c9b0e0fadbcbb7f8",
+  "gameplayWindowSeconds": [
+    5.0,
+    16.5
+  ],
+  "metric": "Unique actual Android SurfaceFlinger presentation timestamps for the game SurfaceView. The count measures buffer presentations. One timed controller replay per app and resolution.",
+  "results": [
+    {
+      "emulator": "RetroHub",
+      "scale": 1,
+      "presentations": 344,
+      "averagePresentedFps": 29.913,
+      "medianPresentationIntervalMs": 33.3103,
+      "timestamps": "android-gamecube-retrohub-1x.csv"
+    },
+    {
+      "emulator": "Dolphin",
+      "scale": 1,
+      "presentations": 345,
+      "averagePresentedFps": 30.0,
+      "medianPresentationIntervalMs": 33.3125,
+      "timestamps": "android-gamecube-dolphin-1x.csv"
+    },
+    {
+      "emulator": "RetroHub",
+      "scale": 2,
+      "presentations": 345,
+      "averagePresentedFps": 30.0,
+      "medianPresentationIntervalMs": 33.3109,
+      "timestamps": "android-gamecube-retrohub-2x.csv"
+    },
+    {
+      "emulator": "Dolphin",
+      "scale": 2,
+      "presentations": 344,
+      "averagePresentedFps": 29.913,
+      "medianPresentationIntervalMs": 33.3118,
+      "timestamps": "android-gamecube-dolphin-2x.csv"
+    },
+    {
+      "emulator": "RetroHub",
+      "scale": 3,
+      "presentations": 344,
+      "averagePresentedFps": 29.913,
+      "medianPresentationIntervalMs": 33.3127,
+      "timestamps": "android-gamecube-retrohub-3x.csv"
+    },
+    {
+      "emulator": "Dolphin",
+      "scale": 3,
+      "presentations": 345,
+      "averagePresentedFps": 30.0,
+      "medianPresentationIntervalMs": 33.3102,
+      "timestamps": "android-gamecube-dolphin-3x.csv"
+    }
+  ]
+}
