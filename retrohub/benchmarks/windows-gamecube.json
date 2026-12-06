@@ -1,0 +1,88 @@
+{
+  "console": "GameCube",
+  "game": "Luigi\u2019s Mansion (USA)",
+  "scene": "Movement in the gallery",
+  "date": "2026-12-06",
+  "operatingSystem": "Windows x64",
+  "cpu": "AMD Ryzen 5 3600",
+  "backend": "Direct3D 11",
+  "dualCore": false,
+  "skipDuplicateXFBs": true,
+  "vsync": false,
+  "discFormat": "NKit ISO",
+  "discSha256": "876c15ebfa95a844348271bd910ca174c21a9a7c3e9a9002a4103d4132abde19",
+  "standaloneVersion": "2609-162",
+  "DolphinSourceRevision": "833d8c05965ac1e2242799d3c9b0e0fadbcbb7f8",
+  "retrohubRuntimeSha256": "e1cad3b6f8ffcc4b45620ef286a9b88bbbd2400d9f2a0c1c77c8c185cbdcc582",
+  "standaloneExeSha256": "8861d0bfa4dbc12a33a738491ecfed75826bc10ee92640068f089dc11c405787",
+  "checkpointSha256": "88aede575cd34a5b57181e343d7c22b5ca69f617b36f6e4352389e278c076a82",
+  "replay": "windows-gamecube-replay.json",
+  "gameplayWindowSecondsAfterReplayStart": [
+    5.0,
+    16.6
+  ],
+  "metric": "Dolphin render_times.txt, counting successive nonduplicate XFB renders. Elapsed time is the sum of the native frame intervals in the sample.",
+  "notes": "One timed replay per app and resolution. Both builds loaded the same checkpoint and closed the in-game inventory before sampling. The final character position and host window size varied.",
+  "results": [
+    {
+      "emulator": "RetroHub",
+      "scale": 1,
+      "renderedFrames": 348,
+      "elapsedSeconds": 11.611609,
+      "averageRenderedFps": 29.97,
+      "medianFrameMs": 33.3657,
+      "p95FrameMs": 33.5815,
+      "samples": "windows-gamecube-retrohub-1x-render.csv"
+    },
+    {
+      "emulator": "Dolphin",
+      "scale": 1,
+      "renderedFrames": 348,
+      "elapsedSeconds": 11.611827,
+      "averageRenderedFps": 29.9694,
+      "medianFrameMs": 33.3668,
+      "p95FrameMs": 33.5489,
+      "samples": "windows-gamecube-dolphin-1x-render.csv"
+    },
+    {
+      "emulator": "RetroHub",
+      "scale": 2,
+      "renderedFrames": 348,
+      "elapsedSeconds": 11.611587,
+      "averageRenderedFps": 29.9701,
+      "medianFrameMs": 33.3626,
+      "p95FrameMs": 33.5348,
+      "samples": "windows-gamecube-retrohub-2x-render.csv"
+    },
+    {
+      "emulator": "Dolphin",
+      "scale": 2,
+      "renderedFrames": 348,
+      "elapsedSeconds": 11.611981,
+      "averageRenderedFps": 29.969,
+      "medianFrameMs": 33.3676,
+      "p95FrameMs": 33.5624,
+      "samples": "windows-gamecube-dolphin-2x-render.csv"
+    },
+    {
+      "emulator": "RetroHub",
+      "scale": 3,
+      "renderedFrames": 348,
+      "elapsedSeconds": 11.61169,
+      "averageRenderedFps": 29.9698,
+      "medianFrameMs": 33.362,
+      "p95FrameMs": 33.565,
+      "samples": "windows-gamecube-retrohub-3x-render.csv"
+    },
+    {
+      "emulator": "Dolphin",
+      "scale": 3,
+      "renderedFrames": 348,
+      "elapsedSeconds": 11.611886,
+      "averageRenderedFps": 29.9693,
+      "medianFrameMs": 33.3631,
+      "p95FrameMs": 33.5929,
+      "samples": "windows-gamecube-dolphin-3x-render.csv"
+    }
+  ]
+}
