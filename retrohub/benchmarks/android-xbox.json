@@ -1,0 +1,66 @@
+{
+  "console": "Xbox",
+  "game": "Jet Set Radio Future (USA)",
+  "scene": "skating with Yo-Yo in Chapter 1",
+  "device": "Samsung Galaxy Z Flip8",
+  "operatingSystem": "Android 17",
+  "displayHz": 120,
+  "backend": "Vulkan",
+  "standaloneVersion": "hakuX 1.3.0 (locally built)",
+  "commonSourceRevision": "a7cdb5a975e31730d488c47f6f10440b16c1e6f4",
+  "gameplayWindowSeconds": [
+    0.75,
+    16.5
+  ],
+  "metric": "Unique actual Android SurfaceFlinger presentation timestamps for the game SurfaceView. The count measures buffer presentations. One timed controller replay per app and resolution.",
+  "results": [
+    {
+      "emulator": "RetroHub",
+      "scale": 1,
+      "presentations": 945,
+      "averagePresentedFps": 60.0,
+      "medianPresentationIntervalMs": 16.6551,
+      "timestamps": "android-xbox-retrohub-1x.csv"
+    },
+    {
+      "emulator": "hakuX",
+      "scale": 1,
+      "presentations": 946,
+      "averagePresentedFps": 60.0635,
+      "medianPresentationIntervalMs": 16.6554,
+      "timestamps": "android-xbox-hakux-1x.csv"
+    },
+    {
+      "emulator": "RetroHub",
+      "scale": 2,
+      "presentations": 944,
+      "averagePresentedFps": 59.9365,
+      "medianPresentationIntervalMs": 16.6562,
+      "timestamps": "android-xbox-retrohub-2x.csv"
+    },
+    {
+      "emulator": "hakuX",
+      "scale": 2,
+      "presentations": 945,
+      "averagePresentedFps": 60.0,
+      "medianPresentationIntervalMs": 16.6546,
+      "timestamps": "android-xbox-hakux-2x.csv"
+    },
+    {
+      "emulator": "RetroHub",
+      "scale": 3,
+      "presentations": 944,
+      "averagePresentedFps": 59.9365,
+      "medianPresentationIntervalMs": 16.6565,
+      "timestamps": "android-xbox-retrohub-3x.csv"
+    },
+    {
+      "emulator": "hakuX",
+      "scale": 3,
+      "presentations": 946,
+      "averagePresentedFps": 60.0635,
+      "medianPresentationIntervalMs": 16.6554,
+      "timestamps": "android-xbox-hakux-3x.csv"
+    }
+  ]
+}
