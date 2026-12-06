@@ -1,0 +1,73 @@
+{
+  "console": "Xbox",
+  "game": "Jet Set Radio Future (USA)",
+  "scene": "Skating and jumping at the GG Garage after the opening dialogue",
+  "date": "2026-12-06",
+  "operatingSystem": "Windows x64",
+  "cpu": "AMD Ryzen 5 3600",
+  "gpu": "AMD Radeon RX 9060 XT",
+  "backend": "OpenGL",
+  "vsync": false,
+  "discSha256": "1b45f3a36de92fbb3fa92a3778dfe08503105a3c59570cc7367a4f28c5951278",
+  "xemuSourceRevision": "dc10b4cea96e403d30c17ed53551fdaf023bc17f",
+  "retrohubRuntimeSha256": "026155ff4113eb2f75a76bd96f1988cd5119c2598f880f0d969939bc1fc50397",
+  "standaloneExeSha256": "b8e5ddf9b6717c35adb1f81a4524dd33d8f9376a821078e1e39f78b4acf7a9b9",
+  "standaloneBuild": "https://github.com/xemu-project/xemu/actions/runs/40548136577",
+  "replay": "windows-xbox-replay.json",
+  "gameplayWindowSecondsAfterReplayStart": [
+    0.5,
+    16.5
+  ],
+  "metric": "Change in the xemu NV2A flip-stall frame counter divided by wall-clock sample time. This counts guest GPU flip events. Displayed frames and unique images may differ.",
+  "notes": "One timed replay per app and resolution. Both apps used the same disc, BIOS, virtual disk, graphics backend, game start, and replay. Host window size and exact skater position can vary.",
+  "results": [
+    {
+      "emulator": "RetroHub",
+      "scale": 1,
+      "flips": 960,
+      "elapsedSeconds": 15.996756,
+      "averageFlipsPerSecond": 60.0122,
+      "samples": "windows-xbox-retrohub-1x-flips.csv"
+    },
+    {
+      "emulator": "xemu",
+      "scale": 1,
+      "flips": 958,
+      "elapsedSeconds": 15.997365,
+      "averageFlipsPerSecond": 59.8849,
+      "samples": "windows-xbox-xemu-1x-flips.csv"
+    },
+    {
+      "emulator": "RetroHub",
+      "scale": 2,
+      "flips": 959,
+      "elapsedSeconds": 15.995818,
+      "averageFlipsPerSecond": 59.9532,
+      "samples": "windows-xbox-retrohub-2x-flips.csv"
+    },
+    {
+      "emulator": "xemu",
+      "scale": 2,
+      "flips": 951,
+      "elapsedSeconds": 15.995807,
+      "averageFlipsPerSecond": 59.4531,
+      "samples": "windows-xbox-xemu-2x-flips.csv"
+    },
+    {
+      "emulator": "RetroHub",
+      "scale": 3,
+      "flips": 951,
+      "elapsedSeconds": 15.998107,
+      "averageFlipsPerSecond": 59.4445,
+      "samples": "windows-xbox-retrohub-3x-flips.csv"
+    },
+    {
+      "emulator": "xemu",
+      "scale": 3,
+      "flips": 949,
+      "elapsedSeconds": 15.995712,
+      "averageFlipsPerSecond": 59.3284,
+      "samples": "windows-xbox-xemu-3x-flips.csv"
+    }
+  ]
+}
