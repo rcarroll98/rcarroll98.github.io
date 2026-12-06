@@ -1,0 +1,67 @@
+{
+  "console": "PlayStation 2",
+  "game": "Beyond Good & Evil (USA)",
+  "scene": "movement in the lighthouse clearing",
+  "device": "Samsung Galaxy Z Flip8",
+  "operatingSystem": "Android 17",
+  "displayHz": 120,
+  "backend": "OpenGL ES",
+  "standaloneVersion": "ARMSX2 2.6.1",
+  "standaloneBuildRun": 41357066433,
+  "commonSourceRevision": "0632fddd8a7836b552cdcf029c4038259c12e8c2",
+  "gameplayWindowSeconds": [
+    0.75,
+    16.5
+  ],
+  "metric": "Unique actual Android SurfaceFlinger presentation timestamps for the game SurfaceView. The count measures buffer presentations. One timed controller replay per app and resolution.",
+  "results": [
+    {
+      "emulator": "RetroHub",
+      "scale": 1,
+      "presentations": 944,
+      "averagePresentedFps": 59.9365,
+      "medianPresentationIntervalMs": 16.655,
+      "timestamps": "android-ps2-retrohub-1x.csv"
+    },
+    {
+      "emulator": "ARMSX2",
+      "scale": 1,
+      "presentations": 944,
+      "averagePresentedFps": 59.9365,
+      "medianPresentationIntervalMs": 16.6558,
+      "timestamps": "android-ps2-armsx2-1x.csv"
+    },
+    {
+      "emulator": "RetroHub",
+      "scale": 2,
+      "presentations": 944,
+      "averagePresentedFps": 59.9365,
+      "medianPresentationIntervalMs": 16.6578,
+      "timestamps": "android-ps2-retrohub-2x.csv"
+    },
+    {
+      "emulator": "ARMSX2",
+      "scale": 2,
+      "presentations": 944,
+      "averagePresentedFps": 59.9365,
+      "medianPresentationIntervalMs": 16.6556,
+      "timestamps": "android-ps2-armsx2-2x.csv"
+    },
+    {
+      "emulator": "RetroHub",
+      "scale": 3,
+      "presentations": 944,
+      "averagePresentedFps": 59.9365,
+      "medianPresentationIntervalMs": 16.6555,
+      "timestamps": "android-ps2-retrohub-3x.csv"
+    },
+    {
+      "emulator": "ARMSX2",
+      "scale": 3,
+      "presentations": 944,
+      "averagePresentedFps": 59.9365,
+      "medianPresentationIntervalMs": 16.6564,
+      "timestamps": "android-ps2-armsx2-3x.csv"
+    }
+  ]
+}
