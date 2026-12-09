@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reality² turns natural-language prompts into editable, location-based augmented reality quests. Read the system design and results from the generation study.">
+  <meta property="og:title" content="Reality² — From a prompt to a playable AR quest">
+  <meta property="og:image" content="https://rcarroll98.github.io/reality2/media/quest-hero.webp">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://rcarroll98.github.io/reality2/">
+  <link rel="stylesheet" href="../retrohub/blog.css">
+  <title>Reality² — From a prompt to a playable AR quest | Riley Carroll</title>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="frame">
+    <a class="name" href="../">Riley Carroll <span>/ Reality²</span></a>
+    <nav aria-label="Main"><a href="../#reality2">Portfolio</a><a href="#evaluation">Evaluation</a><a href="https://github.com/rcarroll98/reality2">GitHub ↗</a></nav>
+  </header>
+  <main id="content" class="frame">
+    <div class="article-head">
+      <p class="eyebrow">Reality² · Engineering case study</p>
+      <h1>From a prompt to a playable AR quest</h1>
+      <p class="lede">Reality² turns a natural-language idea into a walking quest with real-world stops, branching dialogue, and collectible rewards. Creators edit it on the web. Players run the same quest on Android.</p>
+      <p class="meta">Riley Carroll · University of London AI final project · <time datetime="2026-12-08">December 8, 2026</time></p>
+    </div>
+    <figure class="hero">
+      <img src="media/quest-hero.webp" width="1600" height="687" alt="Illustration of a laptop quest map and a phone showing an augmented reality character on a neighborhood path" fetchpriority="high">
+      <figcaption>Concept illustration from the Reality² web editor.</figcaption>
+    </figure>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="In this article">
+        <strong>In this article</strong>
+        <a href="#pipeline">Generation pipeline</a>
+        <a href="#editor">Editor and Android runtime</a>
+        <a href="#audio">Speech and music</a>
+        <a href="#evaluation">Study and results</a>
+        <a href="#lessons">Design lessons</a>
+        <a href="#source">Source and build</a>
+      </aside>
+      <article class="prose">
+        <p>A prompt such as “Meet a librarian, find the missing page, and bring it back” asks for a character, an item, places to visit, and a sequence the player can complete. Reality² makes those requirements explicit so a creator can inspect the draft, move a stop, or rewrite a conversation before playing it.</p>
+
+        <h2 id="pipeline">A generation pipeline with checkpoints</h2>
+        <p>The React editor sends the prompt and selected map area to a Node.js and Express server. The server uses the OpenAI Responses API for structured generation and SQLite to store users, sessions, and quest documents. The normal authoring path runs five stages.</p>
+        <ol>
+          <li><strong>Narrative.</strong> The model proposes a premise, characters, and an ordered sequence. A critic can accept, revise, or reject it.</li>
+          <li><strong>Requirements.</strong> A separate call extracts the NPCs, collectibles, distinct places, and order the quest needs to satisfy.</li>
+          <li><strong>Spatial grounding.</strong> Scouts search a walk-area catalogue, choose returned location IDs, and can inspect a map screenshot. Application code resolves IDs to walkable tiles and checks stop separation and routes.</li>
+          <li><strong>Gameplay assembly.</strong> The draft becomes GPS objectives, dialogue branches, rewards, and state flags. The graph assembler connects those pieces.</li>
+          <li><strong>Validation.</strong> Code checks data types, references, dialogue choices, and reachability from the start node to an end node.</li>
+        </ol>
+        <figure class="shot">
+          <a href="media/quest-pipeline.webp"><img src="media/quest-pipeline.webp" width="1500" height="1272" alt="Architecture diagram connecting the React editor to the Express server’s five stages, then to a shared quest JSON document, GPU audio services, and Android" loading="lazy" decoding="async"></a>
+          <figcaption>The report’s architecture diagram. The one-call generator enters the workflow as a study baseline and produces the same document shape.</figcaption>
+        </figure>
+        <p><a href="https://github.com/rcarroll98/reality2/blob/9afe7d254649b0d920902bc87eb8ee890bc3829e/server/src/agent/gameDraftOrchestrator/README.md">Orchestrator and data shapes</a></p>
+
+        <h2 id="editor">One quest document for the editor and the phone</h2>
+        <p>The web editor uses React, TypeScript, React Flow, and Leaflet. It draws a shared JSON graph with <code>start</code>, <code>gps</code>, <code>dialogue</code>, <code>dialogueContinue</code>, and <code>end</code> nodes. Each dialogue choice has its own outgoing edge. A GPS stop can award an explicit item ID, which lets later objectives check whether the player has collected it.</p>
+        <figure class="shot">
+          <a href="media/quest-graph.webp"><img src="media/quest-graph.webp" width="1500" height="521" alt="Reality² editor graph with linked objectives and branching dialogue nodes" loading="lazy" decoding="async"></a>
+          <figcaption>A quest graph from the project report. Creators can inspect the sequence and the branches in the same document that the phone will load.</figcaption>
+        </figure>
+        <p>The Android app is built with Kotlin and Jetpack Compose. ARCore Geospatial and SceneView handle the camera and AR scene, and osmdroid supplies the in-app map. The app places objectives using geospatial anchors when tracking is ready and can fall back to local surface placement. It executes the saved graph and keeps inventory and progression in application state.</p>
+        <figure class="shot">
+          <a href="media/android-dialogue.webp"><img src="media/android-dialogue.webp" width="1600" height="686" alt="Reality² Android prototype with a placed character, quest objective, compass, and dialogue choice" loading="lazy" decoding="async"></a>
+          <figcaption>Android development capture of the dialogue UI and quest HUD while geospatial tracking is still initializing.</figcaption>
+        </figure>
+        <p><a href="https://github.com/rcarroll98/reality2/tree/9afe7d254649b0d920902bc87eb8ee890bc3829e/server/editor">Web editor</a> · <a href="https://github.com/rcarroll98/reality2/tree/9afe7d254649b0d920902bc87eb8ee890bc3829e/app">Android client</a></p>
+
+        <h2 id="audio">Speech and music on a separate GPU</h2>
+        <p>After the graph passes structural checks, the server can request character speech from Qwen3-TTS and music or sound effects from Stable Audio 3. Python and FastAPI services run the models on a GPU machine. The server downloads the generated clips and references them in the quest document. If the GPU services are unavailable, the graph can still be edited and saved, and Android can use device text-to-speech for missing dialogue audio.</p>
+        <p><a href="https://github.com/rcarroll98/reality2/blob/9afe7d254649b0d920902bc87eb8ee890bc3829e/services/audio/README.md">GPU audio services</a></p>
+
+        <h2 id="evaluation">What the generation study found</h2>
+        <p>The final study used 30 prompts against one neighborhood catalogue, with three repetitions per prompt. Each condition had 60 feasible runs and 30 deliberately infeasible runs. An independent scorer checked the original prompt’s requirements, including distinct places, named entities, and reachable objectives, separately from the app’s acceptance decision.</p>
+        <h3>Modest validity gain with the model held constant</h3>
+        <p>With GPT-5.4 mini in both conditions, the staged pipeline produced independently valid quests in <strong>52 of 60 feasible runs (86.7%)</strong>. The single-call baseline reached <strong>48 of 60 (80.0%)</strong>. The Wilson confidence intervals overlapped and the report did not run a paired significance test, so this study leaves the size of any accuracy advantage uncertain.</p>
+        <figure class="shot">
+          <img src="media/feasible-validity.webp" width="1152" height="592" alt="Feasible quest validity with Wilson confidence intervals: staged 52 of 60, same-model single call 48 of 60, revised single call 44 of 60" loading="lazy" decoding="async">
+          <figcaption>Independent feasible-run validity. The first two bars use the same model. The third uses GPT-5.4 and a revised response contract.</figcaption>
+        </figure>
+        <h3>Revisions were common, and spatial search was expensive</h3>
+        <p>Only 13 of the 60 feasible pipeline runs were valid without intervention. Of 45 runs with an intervention, 39 finished valid. Those results show what happened after a revision or retry. They leave open how much each intervention contributed. The pipeline averaged <strong>106.3 seconds</strong>, compared with <strong>11.4 seconds</strong> for the same-model single call. Spatial grounding accounted for 63.8 seconds of mean pipeline time.</p>
+        <h3>Feasible coordinates can hide impossible requests</h3>
+        <p>Both same-model conditions correctly rejected <strong>0 of 30</strong> infeasible requests. A draft could place an objective on a walkable tile even when the requested type of place was missing. The revised GPT-5.4 single-call setup, which explicitly allowed an <code>unsatisfiable</code> response, rejected <strong>30 of 30</strong>. That comparison changed the model and the contract together, so it cannot isolate either change.</p>
+        <p><a href="https://github.com/rcarroll98/reality2/blob/9afe7d254649b0d920902bc87eb8ee890bc3829e/server/study/results/final/runs.summary.md">Same-model results</a> · <a href="https://github.com/rcarroll98/reality2/blob/9afe7d254649b0d920902bc87eb8ee890bc3829e/server/study/results/final-compare-gpt54/runs.summary.md">Revised-contract results</a> · <a href="https://github.com/rcarroll98/reality2/blob/9afe7d254649b0d920902bc87eb8ee890bc3829e/server/study/scoreRuns.js">Independent scorer</a></p>
+
+        <h2 id="lessons">What I would change next</h2>
+        <p>The stages made it possible to see whether a quest lost a required item, collapsed two stops into one, or accepted a location of the wrong kind. I would make the map catalogue prove each required place type before asking a model to build the gameplay graph. That check could stop impossible requests earlier and avoid spending time on a draft the neighborhood cannot support.</p>
+        <p>A follow-up experiment would give both generators the same model and refusal contract and compare them across more neighborhoods. This study evaluated observable constraints in generated drafts. It did not measure player enjoyment, walking safety, editing effort, or audio quality.</p>
+
+        <div class="sources" id="source">
+          <h3>Source and build</h3>
+          <p>This case study is based on Riley Carroll’s 2026 final project report, <cite>Reality² — Orchestrating AI Models for Location-Based Augmented Reality Quest Generation</cite>, and the published implementation and study summaries.</p>
+          <p><a href="https://github.com/rcarroll98/reality2">Reality² source repository</a> · <a href="https://github.com/rcarroll98/reality2/blob/9afe7d254649b0d920902bc87eb8ee890bc3829e/README.md">Setup and architecture notes</a> · <a href="https://github.com/rcarroll98/reality2/tree/9afe7d254649b0d920902bc87eb8ee890bc3829e/server/study">Study prompts, results, and tooling</a></p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="frame"><span>Riley Carroll · Reality²</span><a href="../#reality2">Back to portfolio</a></footer>
+</body>
+</html>

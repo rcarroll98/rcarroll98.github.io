@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Riley Carroll’s software projects, including RetroHub, Audiobook Studio, and GPU Job Scheduler.">
+  <meta name="description" content="Riley Carroll’s software projects, including RetroHub, Reality², Audiobook Studio, and GPU Job Scheduler.">
   <title>Riley Carroll — Software Projects</title>
   <link rel="stylesheet" href="site.css">
 </head>
@@ -15,7 +15,7 @@
   <main id="projects" class="frame">
     <section class="intro" aria-labelledby="headline">
       <h1 id="headline">Software that runs<br>on your hardware.</h1>
-      <p>Projects for cross-device gaming, local audiobook narration, and distributed GPU rendering.</p>
+      <p>Projects for cross-device gaming, augmented reality quests, local audiobook narration, and distributed GPU rendering.</p>
     </section>
     <article class="project retrohub" id="retrohub">
       <div class="project-copy">
@@ -30,6 +30,20 @@
         <figcaption>RetroHub on Windows. Game artwork and console marks belong to their respective owners.</figcaption>
       </figure>
     </article>
+    <article class="project" id="reality2">
+      <div class="project-copy">
+        <h2>Reality²</h2>
+        <p>An AI-assisted authoring tool for location-based augmented reality. Describe a quest, edit its map stops and branching dialogue in the browser, then play the saved quest on Android.</p>
+        <ul><li>Walk-area catalogue and editable quest graphs</li><li>GPU-hosted character speech and scene audio</li><li>Independent study of quest validity, refusals, and generation time</li></ul>
+        <p>Built with React, Express, SQLite, Kotlin, and ARCore Geospatial.</p>
+        <div class="links"><a class="button" href="reality2/">Read the case study</a><a href="https://github.com/rcarroll98/reality2">View source</a></div>
+      </div>
+      <figure class="library-preview">
+        <a href="reality2/" aria-label="Read the Reality² case study"><img src="reality2/media/quest-hero.webp" width="1600" height="687" alt="Concept art showing a map-based quest editor and a phone with a character placed in a neighborhood path" loading="lazy" decoding="async"></a>
+        <figcaption>Concept illustration from the Reality² editor.</figcaption>
+      </figure>
+    </article>
+
     <article class="project audiobook" id="audiobook-studio">
       <div class="project-copy">
         <h2>Audiobook Studio</h2>
