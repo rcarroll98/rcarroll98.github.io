@@ -68,5 +68,17 @@
     "duration_seconds": 2.5,
     "caption": "Recorded Android library-loading transition; development build.",
     "processing": "Silent 24 fps web encode; 12 fps GIF alternative. Capture rate does not measure app FPS."
+  },
+  {
+    "file": "controller-library-android.webp",
+    "source": "backdrop-android-library.png",
+    "caption": "Android controller library with Gran Turismo selected.",
+    "processing": "WebP encoded from a RetroHub development capture."
+  },
+  {
+    "file": "controller-details-windows.webp",
+    "source": "steam-proportions-windows.jpg",
+    "caption": "Windows game details with Crash Bandicoot selected.",
+    "processing": "Resized and WebP encoded from a RetroHub development capture."
   }
 ]
