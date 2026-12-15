@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A flickering floor in the Xbox 360 version of Assassin’s Creed led to a change in how RetroHub applies emulator settings when a game starts.">
+  <meta property="og:title" content="A flickering cave and the case for per-game settings">
+  <meta property="og:description" content="Inside the Assassin’s Creed tutorial, one GPU setting made the difference. Here’s how RetroHub finds the right settings for each game.">
+  <link rel="canonical" href="https://rcarroll98.github.io/retrohub/per-game-settings.html">
+  <title>A flickering cave and the case for per-game settings — RetroHub / Riley Carroll</title>
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="frame">
+    <a class="name" href="../">Riley Carroll <span>/ RetroHub</span></a>
+    <nav aria-label="Main"><a href="index.html">Journal</a><a href="index.html#gallery">Screens</a><a href="performance.html">Performance</a><a href="https://github.com/rcarroll98/retrohub">Source ↗</a></nav>
+  </header>
+  <main id="content" class="frame">
+    <div class="article-head">
+      <p class="eyebrow">Emulator integration / 09</p>
+      <h1>A flickering cave and the case for per-game settings</h1>
+      <p class="lede">In the Xbox 360 version of <em>Assassin’s Creed</em>, the tutorial kept running while parts of the people and ground blinked out. The fix had to take effect before the first frame.</p>
+      <p class="meta">Riley Carroll · <time datetime="2026-12-14">December 14, 2026</time></p>
+    </div>
+    <div class="reading-layout">
+      <aside class="toc">
+        <strong>In this article</strong>
+        <a href="#cave">The cave test</a>
+        <a href="#identity">Matching the game</a>
+        <a href="#systems">What each emulator reads</a>
+      </aside>
+      <article class="prose">
+
+        <h2 id="cave">What changed in the tutorial</h2>
+        <p>The torch-lit cave gave us a repeatable place to look. In the original Windows run, the floor, walls, and parts of characters disappeared between frames. The Xenia Manager profile for this game contained a single recommendation, <code>occlusion_query = "strict"</code>. An occlusion query lets a game ask the GPU whether any part of a shape is visible. In strict mode, Xenia waits for the result before the game uses it. <a href="https://github.com/xenia-manager/optimized-settings/blob/97376120cce09e58635bc4ddca8afd1baa70921f/settings/555307D4.toml">Assassin’s Creed profile</a>.</p>
+        <p>RetroHub now passes the Xbox 360 title ID into Xenia before it sets up the graphics device. The native log confirmed that strict waits were active. In the same tutorial cave, the people and ground stayed visible in all <strong>22 sampled frames over 92 seconds</strong>, including while the camera moved. Gaps between samples leave room for a brief flicker, and other scenes still need their own checks.</p>
+
+        <h2 id="identity">A profile follows the game</h2>
+        <p>The Xbox 360 game identifies itself as <code>555307D4</code>. Rename the disc image or move it to another folder and that value stays the same. RetroHub reads it from the game data, then checks a local copy of the recommendations. The Windows snapshot covers 206 titles. A game without an entry inherits the device settings. Your own title-specific settings take priority over a recommendation.</p>
+        <p>Separate launches checked that behavior. Xenia applied five settings for <em>Forza Horizon</em> and four for <em>Gears of War</em>. <em>Call of Duty: Modern Warfare 2</em> picked up zero from this snapshot. A second <em>Assassin’s Creed</em> launch with a manual override confirmed that the override won. These checks establish which settings reached the emulator. The cave test is where we also checked the picture.</p>
+
+        <h2 id="systems">What each emulator reads</h2>
+        <p>Android’s Xbox 360 core, Xendroid+, has its own recommendations. That snapshot covers 12 profiles. RetroHub checks the game and any device requirements before applying one. The matching and override rules were exercised on the JVM. The cave footage came from Windows. <a href="https://github.com/phforner0/Xendroid-Plus/blob/55120644dc243ca9f84b6f54d0810648134831c4/app/src/main/assets/settings-profiles/recommended.json">Xendroid+ recommendations</a>.</p>
+        <p>On Wii U, Cemu looks up an INI file by title ID. Of the 236 upstream files in this snapshot, 69 contain settings. A Windows launch of <em>Splatoon</em> confirmed that Cemu found the bundled file. A second launch picked up a local override. RetroHub keeps those defaults out of save transfers, so syncing progress also preserves the other device’s setup. <a href="https://github.com/WizzardSK/cemu-libretro/tree/290dd22993e5c0fac82346c05b8a8392aacac960/bin/gameProfiles/default">Cemu’s default profiles</a>.</p>
+        <p>PPSSPP, PCSX2 and ARMSX2, Dolphin, SwanStation, and Flycast already recognize games using their own compatibility data. Original Xbox is the exception here. RetroHub remembers settings you choose for each game in xemu or hakuX. Those integrations have no comparable automatic catalog. <a href="https://github.com/rcarroll98/retrohub/blob/main/native/EMULATOR_SETTINGS.md#automatic-title-settings">RetroHub’s per-emulator settings guide</a>.</p>
+
+        <nav class="next" aria-label="Related article"><p class="eyebrow">Inside the project</p><a href="architecture.html">Explore RetroHub’s architecture →</a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="frame"><span>RetroHub · Engineering journal · December 2026</span><a href="index.html#articles">All journal entries</a><a href="../#retrohub">Back to portfolio</a></footer>
+</body>
+</html>
