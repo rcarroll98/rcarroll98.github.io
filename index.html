@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Riley Carroll’s software projects, including RetroHub, Reality², Audiobook Studio, and GPU Job Scheduler.">
+  <meta name="description" content="Riley Carroll’s software projects, including RetroHub, Reality², Audiobook Studio, GPU Job Scheduler, and Tomato Timer.">
   <title>Riley Carroll — Software Projects</title>
   <link rel="stylesheet" href="site.css">
 </head>
@@ -15,7 +15,7 @@
   <main id="projects" class="frame">
     <section class="intro" aria-labelledby="headline">
       <h1 id="headline">Software that runs<br>on your hardware.</h1>
-      <p>Projects for cross-device gaming, augmented reality quests, local audiobook narration, and distributed GPU rendering.</p>
+      <p>Projects for cross-device gaming, augmented reality quests, local audiobook narration, distributed GPU rendering, and timed focus sessions.</p>
     </section>
     <article class="project retrohub" id="retrohub">
       <div class="project-copy">
@@ -70,6 +70,17 @@
         <div class="workers"><div><strong>NVIDIA</strong><span>RTX 3060</span></div><div><strong>AMD</strong><span>RX 9060 XT</span></div></div>
         <p class="queue">Chapter audio and read-along export</p>
       </div>
+    </article>
+    <article class="project" id="tomato-timer">
+      <div class="project-copy">
+        <h2>Tomato Timer</h2>
+        <p>A Pomodoro timer for Windows. Work for 25 minutes, take a five-minute break, and get a longer break after every fourth session.</p>
+        <p>Move the mouse and the light shifts across the tomato. Click to scatter sparks. Rust handles the countdown and particle motion, while a Vulkan compute shader draws the 3D timer.</p>
+        <div class="links"><a class="button" href="https://github.com/rcarroll98/tomato-timer/releases/latest/download/Tomato-Particles.exe">Download for Windows</a><a href="https://github.com/rcarroll98/tomato-timer">View source</a></div>
+      </div>
+      <figure class="library-preview">
+        <a href="assets/tomato.png" aria-label="Open the full Tomato Timer screenshot"><img src="assets/tomato.png" width="420" height="548" alt="Tomato Timer with a circular countdown and colorful particles above the Pause button" loading="lazy"></a>
+      </figure>
     </article>
   </main>
   <footer class="frame"><span>Riley Carroll</span><a href="https://github.com/rcarroll98/rcarroll98.github.io/tree/master/docs/portfolio">Earlier portfolio</a></footer>
