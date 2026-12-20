@@ -80,5 +80,17 @@
     "source": "steam-proportions-windows.jpg",
     "caption": "Windows game details with Crash Bandicoot selected.",
     "processing": "Resized and WebP encoded from a RetroHub development capture."
+  },
+  {
+    "file": "controller-recent-gears-windows.jpg",
+    "source": "native/build/blog-raw/controller-recent-gears-windows.jpg",
+    "caption": "Gears of War centered in the Windows Recent tab, with six neighboring covers and Play and Details below.",
+    "processing": "Original Windows app capture in JPEG format."
+  },
+  {
+    "file": "controller-ps2-gt3-windows.jpg",
+    "source": "native/build/blog-raw/controller-ps2-gt3-windows.jpg",
+    "caption": "Gran Turismo 3 selected in the PlayStation 2 tab with Install and Details available.",
+    "processing": "Original Windows app capture in JPEG format."
   }
 ]
