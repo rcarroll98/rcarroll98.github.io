@@ -82,6 +82,12 @@
     "processing": "Resized and WebP encoded from a RetroHub development capture."
   },
   {
+    "file": "controller-recent-forza-windows.jpg",
+    "source": "native/build/blog-raw/controller-recent-forza-windows.jpg",
+    "caption": "Forza Horizon 2 selected in Recent on Windows, with three covers on each side, console logos above and controller prompts below.",
+    "processing": "Original Windows app capture in JPEG format."
+  },
+  {
     "file": "controller-recent-gears-windows.jpg",
     "source": "native/build/blog-raw/controller-recent-gears-aligned-tabs-windows.jpg",
     "caption": "Gears of War centered between six other covers below the white GameCube, PlayStation and PlayStation 2 logos.",
