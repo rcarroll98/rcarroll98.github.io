@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="What I kept from the iPod shelf, what I borrowed from Steam Big Picture and Xendroid+, and how one button press changed the Android library.">
+  <meta property="og:title" content="From iPod Cover Flow to a controller-first RetroLink">
+  <meta property="og:description" content="What I kept from the iPod shelf, what I borrowed from Steam Big Picture and Xendroid+, and how one button press changed the Android library.">
+  <meta property="og:image" content="https://rcarroll98.github.io/retrolink/media/retrolink-library-windows.jpg">
+  <meta property="og:image:alt" content="Forza Horizon 2 selected in the RetroLink library on Windows">
+  <link rel="canonical" href="https://rcarroll98.github.io/retrolink/controller-first-library.html">
+  <title>From iPod Cover Flow to a controller-first RetroLink — RetroLink / Riley Carroll</title>
+  <link rel="stylesheet" href="../retrohub/blog.css">
+  <script src="../retrohub/blog.js" defer></script>
+</head>
+<body><a class="skip" href="#content">Skip to content</a><header class="frame"><a class="name" href="../">Riley Carroll <span>/ RetroLink</span></a><nav aria-label="Main"><a href="index.html">Journal</a><a href="index.html#gallery">Screens</a><a href="performance.html">Performance</a><a href="https://github.com/rcarroll98/retrohub">Source ↗</a></nav></header><main id="content" class="frame">
+<div class="article-head">
+  <p class="eyebrow">Interaction design / 08</p>
+  <h1>From iPod Cover Flow to a controller-first RetroLink</h1>
+  <p class="lede">What I kept from the iPod shelf, what I borrowed from Steam Big Picture and Xendroid+, and how one button press changed the Android library.</p>
+  <p class="meta">Riley Carroll · <time datetime="2026-12-13">December 13, 2026</time></p>
+</div>
+<div class="reading-layout">
+  <aside class="toc">
+    <strong>In this article</strong>
+    <a href="#shelf">Flipping through boxes</a>
+    <a href="#controller">A library for two screens</a>
+    <a href="#selection">What the next press will do</a>
+  </aside>
+  <article class="prose">
+    <p>On the old RetroLink shelf, I could recognize <em>Beyond Good &amp; Evil</em> by its green cover before I could read the title. That was the part of the iPod I wanted to keep. Then I tried a different task on my phone. I picked a PSP game to read about it, pressed the bottom button on my controller, and the emulator started. The cover had told me which game I was looking at. The screen had left me guessing what my thumb would do.</p>
+
+    <h2 id="shelf">Flipping through boxes</h2>
+    <p>Apple brought Cover Flow to the iPod touch in 2007. Turning the device sideways let you flick through album artwork. In RetroLink’s early Recent row, game cases fanned out behind the selected box and reflected off a dark floor. Even an unfamiliar title felt like something I could pick up and turn over. <a href="https://www.apple.com/newsroom/2007/09/05Apple-Unveils-iPod-touch/">Apple’s iPod touch announcement</a>.</p>
+    <figure class="shot"><a href="../retrohub/media/android.webp" data-lightbox><img src="../retrohub/media/android.webp" width="1280" height="960" alt="The early Android Recent shelf with Beyond Good &amp; Evil facing forward, angled cases on either side, and a reflection below" loading="lazy" decoding="async"></a><figcaption>The earlier Android shelf. The front cover gets the whole spotlight. You can see the edges of the next few games.</figcaption></figure>
+    <p>A small study offers a clue about the appeal of that shelf. Gossen, Nitsche and Nürnberger let 27 children and 17 adults try search results as a list, tiles or Cover Flow. Most children preferred Cover Flow. The adults leaned slightly toward tiles, and several said they liked being able to compare results. The study measured preferences in web search. It made me ask how many neighboring covers should you be able to recognize while one game has focus. <a href="https://ceur-ws.org/Vol-1033/paper2.pdf">Read the 2013 study, section 4 (PDF)</a>.</p>
+
+    <h2 id="controller">A library for two screens</h2>
+    <p>Steam Big Picture supplied the living-room test. Valve designed it around a TV, a couch and a controller. I wanted to be able to lean back on the Windows build and still see the title, the Play button and when I last played. The title sits on the banner, with Play and the time I last played in the row below. The save-sync status has its own line, so I can check it before launching. <a href="https://store.steampowered.com/bigpicture">Valve’s introduction to Big Picture</a>.</p>
+    <p>Xendroid+ supplied the handheld reference. Its landscape library puts a tab strip above a horizontal row of covers and a short controller guide along the bottom edge. I used that arrangement on Android and Windows. In RetroLink, the shoulder buttons change tabs, including individual consoles. Left and right step through games. The white frame picks out the active cover even when the neighboring boxes are just as bright. <a href="https://github.com/phforner0/Xendroid-Plus">Xendroid+ project</a>.</p>
+    <figure class="shot"><a href="media/retrolink-library-windows.jpg" data-lightbox><img src="media/retrolink-library-windows.jpg" width="2560" height="1440" alt="Forza Horizon 2 centered in the Windows Recent tab, with six neighboring covers and Play and Details below" loading="lazy" decoding="async"></a><figcaption>With Forza Horizon 2 selected in Recent on Windows, I can see three other covers on each side of the white frame.</figcaption></figure>
+    <figure class="shot"><a href="../retrohub/media/controller-library-android.webp" data-lightbox><img src="../retrohub/media/controller-library-android.webp" width="1000" height="429" alt="The Android library with Gran Turismo framed in white, other covers to the right and the console tabs above" loading="lazy" decoding="async"></a><figcaption>The Android library before the rename. You can read the neighboring covers and see which console tab you’re in without moving the selection.</figcaption></figure>
+
+    <h2 id="players">Two controllers on the same couch</h2>
+    <p>When I plugged an Xbox controller and a DualSense into my PC, Windows saw both devices, but the library only listed the Xbox pad. I switched the Windows input reader to SDL 3 so both controllers come from the same list. That also keeps a single pad from appearing twice through different input APIs.</p>
+    <p>In Settings, I choose GameCube and set Local players to two. The names below the player numbers tell me which controller to hand to each person. Either pad can move through the library. Once a game starts, RetroLink sends each player’s input to a separate GameCube port.</p>
+    <figure class="shot"><a href="media/retrolink-controllers-windows.jpg" data-lightbox><img src="media/retrolink-controllers-windows.jpg" width="2560" height="1440" alt="GameCube controller settings with an Xbox One controller assigned to Player 1 and a DualSense assigned to Player 2" loading="lazy" decoding="async"></a><figcaption>GameCube in RetroLink on Windows. The two connected controllers have separate player assignments.</figcaption></figure>
+
+    <h2 id="selection">What the next press will do</h2>
+    <p>I kept the blurred cover colors because they carry a little of the box art onto the detail page. The outline does a separate job. Xbox’s accessibility guidance points out that a subtle glow can disappear at TV distance. It also calls for choosing type sizes with viewing distance in mind. These are useful checks on a design that has to work in your hand and across a room. <a href="https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/113">Xbox guidance on visible focus</a> · <a href="https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101">Xbox guidance on text</a>.</p>
+    <figure class="shot"><a href="../retrohub/media/controller-details-windows.webp" data-lightbox><img src="../retrohub/media/controller-details-windows.webp" width="1440" height="810" alt="Crash Bandicoot on the Windows detail page, with its cover above a green Play button, play history and a save-sync line" loading="lazy" decoding="async"></a><figcaption>On Windows, Crash Bandicoot’s cover gives the page its color. Play, last played and play time follow in one row.</figcaption></figure>
+    <p>The most useful check took one press. With <em>Star Wars: The Force Unleashed</em> highlighted on an Android phone, a player pressed Cross on a DualSense and confirmed that Details opened. Tapping the cover follows the same path. Play is a separate, deliberate choice. That leaves room for the small pleasure the iPod got right in the first place. You can pick up a game just to look at it.</p>
+
+    <nav class="next" aria-label="Related article"><p class="eyebrow">The earlier design</p><a href="design.html">A library you can navigate by feel. →</a></nav>
+</article></div></main><footer class="frame"><span>RetroLink · Engineering journal · December 2026</span><a href="media/provenance.json">Capture provenance</a><a href="../#retrolink">Back to portfolio</a></footer><dialog aria-label="Screenshot viewer"><button type="button" autofocus>Close ×</button><img alt=""><p></p></dialog></body></html>

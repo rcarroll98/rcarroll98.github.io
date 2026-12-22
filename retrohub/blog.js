@@ -13,7 +13,7 @@ document.querySelectorAll('[data-gif]').forEach(button=>{
 });
 const chart=document.querySelector('#window-chart');
 if(chart){
- fetch('benchmarks/results.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
+ fetch('../retrohub/benchmarks/results.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
  const draw=metric=>{const time=metric==='median_ns';const max=Math.max(...data.results.map(r=>r[metric]));
  chart.querySelector('.chart-bars').replaceChildren();
  for(const n of [100,1000,10000]){const group=document.createElement('div');group.className='bar-group';
